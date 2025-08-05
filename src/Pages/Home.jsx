@@ -6,14 +6,37 @@ import { Link } from 'react-router-dom';
 
 function Home() {
     const [posts, setPosts] = useState([]);
+    const [loading, setLoading] = useState(true);
     const status = useSelector((state) => state.auth.status);
+
     useEffect(() => {
-        appwriteServices.getPosts().then((posts) => {
-            if (posts) {
-                setPosts(posts.documents);
-            }
-        })
+        setLoading(true);
+        appwriteServices.getPosts()
+            .then((posts) => {
+                if (posts) {
+                    setPosts(posts.documents);
+                }
+            })
+            .finally(()=>{
+                setLoading(false);
+            })
     }, [status])
+
+    if (loading){
+        return (
+            <div className='w-full py-8 mt-4 text-center'>
+                <Container>
+                    <div className='flex flex-wrap'>
+                        <div className='p-2 w-full'>
+                            <h1 className='text-2xl font-bold hover:text-gray-500'>
+                                Loading posts ...
+                            </h1>
+                        </div>
+                    </div>
+                </Container>
+            </div>
+        )
+    }
 
     if (posts.length === 0) {
         if (status) {
