@@ -11,15 +11,13 @@ function Home() {
 
     useEffect(() => {
         setLoading(true);
-        appwriteServices.getPosts()
+        status && appwriteServices.getPosts()
             .then((posts) => {
                 if (posts) {
                     setPosts(posts.documents);
                 }
             })
-            .finally(()=>{
-                setLoading(false);
-            })
+        setLoading(false);
     }, [status])
 
     if (loading){
